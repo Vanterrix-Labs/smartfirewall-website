@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy · Smart Firewall</title>
-<meta name="description" content="Smart Firewall does not collect, sell or share your personal data. It has no accounts, no ads and no analytics.">
+<meta name="description" content="Smart Firewall does not collect, sell or share your personal data. It has no accounts of its own, no ads and no analytics.">
 <!-- Mirrors app/src/main/java/com/atif/smartfirewall/InfoContent.kt (PrivacyPolicy). Change both together.
      No web fonts, scripts or trackers: this page loads nothing from anyone else. -->
 <style>
@@ -39,12 +39,12 @@
 <main>
   <a class="brand" href="../">Smart Firewall</a>
 
-  <p class="eyebrow">Updated 5 December 2026</p>
+  <p class="eyebrow">Updated 6 December 2026</p>
   <h1>Privacy policy</h1>
 
   <div class="short">
     <b>IN SHORT</b>
-    Smart Firewall does not collect, sell or share your personal data. It has no accounts, no ads and no analytics. Everything the app knows about you stays on your phone.
+    Smart Firewall does not collect, sell or share your personal data. It has no accounts of its own, no ads and no analytics. Everything the app knows about you stays on your phone, unless you turn on Pro sync, which keeps your Blocklist in your own Google Drive.
   </div>
 
   <h2>Who we are</h2>
@@ -57,8 +57,23 @@
     <li>Your Blocklist: the apps you chose to block, and the order you chose them in.</li>
     <li>Whether Firewall protection is on, when it started and how long the last run lasted, so the timer works and protection can resume after a restart.</li>
     <li>Whether you have Pro, cached so the app works offline.</li>
+    <li>Your PIN, if you set one, as a salted hash. The PIN itself is never saved.</li>
   </ul>
-  <p>None of this is sent to us or to anyone else. We have no server, so we could not receive it even if we wanted to.</p>
+  <p>None of this is sent to us or to anyone else. We have no server, so we could not receive it even if we wanted to. The one exception is Pro sync, which you turn on yourself: see Sync across your phones.</p>
+
+  <h2>PIN lock</h2>
+  <p>Pro can lock Smart Firewall with a PIN, so nobody else can turn protection off or allow a blocked app. The PIN is stored only on your phone, as a salted hash, and never leaves it. It is not synced and is left out of Android backups, so a restored or new phone never inherits it.</p>
+  <p>The PIN stops changes inside Smart Firewall. It can't stop someone from uninstalling the app or switching off the VPN in Android settings.</p>
+
+  <h2>Sync across your phones</h2>
+  <p>Sync is a Pro feature, and it is off until you turn it on. When it is on, Smart Firewall asks for access to its own hidden app folder in your Google Drive, and nothing else in your Drive. It keeps one small settings file there: your Blocklist, its order and when it last changed.</p>
+  <ul>
+    <li>The file is stored in your own Google account. We have no server and cannot see or read it.</li>
+    <li>Google handles the file under Google's own privacy policy.</li>
+    <li>Your PIN, your plan and whether protection is on are never synced.</li>
+    <li>To stop syncing, turn sync off in Pro settings. This keeps the list on your phone and sends nothing more.</li>
+    <li>To delete the synced file, remove Smart Firewall's access in your Google Account settings, or delete its hidden app data in Google Drive settings, under Manage apps.</li>
+  </ul>
 
   <h2>How the VPN is used</h2>
   <p>Smart Firewall uses Android's VpnService to create a local VPN that exists only on your phone. Its only purpose is to block internet access for the apps you select.</p>
@@ -77,14 +92,14 @@
 
   <h2>What we don't do</h2>
   <ul>
-    <li>No sign-up, accounts or sign-in.</li>
+    <li>No Smart Firewall account or sign-up. Sync, if you turn it on, uses your own Google account.</li>
     <li>No ads and no ad SDKs.</li>
     <li>No analytics, tracking or crash reporting SDKs.</li>
     <li>No selling, renting or sharing of data with anyone.</li>
   </ul>
 
   <h2>Backups and crash reports from Android</h2>
-  <p>If you turned on Android's backup, Android may include Smart Firewall's settings, such as your Blocklist, in your device backup with Google. That backup is controlled by you and Google, and we cannot see it.</p>
+  <p>If you turned on Android's backup, Android may include Smart Firewall's settings, such as your Blocklist, in your device backup with Google. That backup is controlled by you and Google, and we cannot see it. Your PIN is never included.</p>
   <p>If you chose to share usage and diagnostics with Google, Google may give us anonymous crash and performance statistics through Google Play Console. They do not identify you.</p>
 
   <h2>Permissions</h2>
@@ -94,13 +109,14 @@
     <li>Notifications: to show that Firewall protection is on, as Android requires.</li>
     <li>Run in the foreground and at startup: to keep protection on, and to resume it after the phone restarts.</li>
     <li>Google Play billing: to sell and restore Pro.</li>
+    <li>Google Drive app folder: only if you turn on Pro sync, to keep your Blocklist in your own Drive.</li>
   </ul>
 
   <h2>If you contact us</h2>
   <p>If you email us, we use your email address and message only to reply to you. We delete them when the conversation is over, or sooner if you ask.</p>
 
   <h2>Your choices</h2>
-  <p>Because we hold no data about you, there is nothing for us to access, export or delete. To remove everything the app stored on your phone, clear its storage in Android's settings or uninstall it. Your rights under laws such as the GDPR and the CCPA are unaffected: contact us if you have a question.</p>
+  <p>Because we hold no data about you, there is nothing for us to access, export or delete. To remove everything the app stored on your phone, clear its storage in Android's settings or uninstall it. Anything you sync lives in your own Google Drive, so you control it: see Sync across your phones. Your rights under laws such as the GDPR and the CCPA are unaffected: contact us if you have a question.</p>
 
   <h2>Children</h2>
   <p>Smart Firewall is not directed at children under 13, and collects no data from anyone, including children.</p>
