@@ -1,0 +1,11 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.smartfirewall.app" }],
+      "destination": "https://smartfirewall.app/:path*",
+      "permanent": true
+    }
+  ]
+}
