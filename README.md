@@ -1,8 +1,14 @@
 # smartfirewall.app
 
+[![Deploy](https://img.shields.io/github/checks-status/Vanterrix-Labs/smartfirewall-website/main?label=deploy&logo=vercel)](https://github.com/Vanterrix-Labs/smartfirewall-website/commits/main) [![Website](https://img.shields.io/website?url=https%3A%2F%2Fsmartfirewall.app&label=smartfirewall.app)](https://smartfirewall.app)
+
 Website for [Smart Firewall](https://play.google.com/store/apps/details?id=com.vanterrixlabs.smartfirewall), the per-app internet blocker for Android. Moved here from `docs/site/` in the app repository, with its history.
 
 A static site with no scripts, trackers or third-party requests. Open `index.html` locally to check a change.
+
+## Contributing
+
+Never commit or push to `main`: work on a branch and open a pull request. See [the git workflow](docs/git-workflow.md), and run `git config core.hooksPath .githooks` once per clone.
 
 ## Deploying
 
