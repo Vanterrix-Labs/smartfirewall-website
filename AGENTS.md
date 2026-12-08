@@ -11,12 +11,12 @@ Never commit or push to `main`. Do every change on its own branch from `main` an
 
 ### Issue tracker
 
-Track issues and specs in GitHub Issues. Read [the issue tracker guide](docs/agents/issue-tracker.md) before creating, updating, or triaging issues.
+Website issues and specs live in this repo's GitHub Issues; app issues go to `Vanterrix-Labs/smart-firewall`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-Use [the default triage labels](docs/agents/triage-labels.md) when changing an issue's triage state.
+The five default triage labels, each named after its role. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-The product's terms and wording live in the app repository (`Vanterrix-Labs/smart-firewall`). Read [the domain guide](docs/agents/domain.md) before writing site copy.
+Single-context; product terms and wording come from the app repo. See `docs/agents/domain.md`.
