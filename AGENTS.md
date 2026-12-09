@@ -4,7 +4,8 @@ Never commit or push to `main`. Do every change on its own branch from `main` an
 
 ## Site rules
 
-- This is a static site with no scripts, trackers or third-party requests. Keep it that way.
+- This is a static Astro site with no scripts, trackers or third-party requests. Keep it that way. Run `npm run check` before opening a PR.
+- The FAQ is generated from the app (`scripts/faq-from-app.py`); never edit `src/data/faq.ts` by hand. See `docs/adr/0001-policy-and-faq-come-from-the-app.md`.
 - `privacy/index.html` must stay at `/privacy/` and match the in-app policy word for word: the app repository's `InfoContentTest` checks it against `main`. Change the policy in the app first, then here. See the [README](README.md).
 
 ## Agent skills

@@ -1,0 +1,39 @@
+---
+import { CONTACT_EMAIL, DEVELOPER, DEVELOPER_URL } from "../data/site";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Smart Firewall</a>
+        <p class="muted">Choose which apps can use the internet. It all happens on your phone.</p>
+      </div>
+      <nav aria-labelledby="f-app">
+        <h2 id="f-app">The app</h2>
+        <ul>
+          <li><a href="/#how-it-works">How it works</a></li>
+          <li><a href="/#plans">Free and Pro</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-guides">
+        <h2 id="f-guides">Guides</h2>
+        <ul>
+          <li><a href="/block-app-internet-samsung/">Block an app's internet on Samsung</a></li>
+          <li><a href="/stop-app-using-mobile-data/">Stop an app using mobile data</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-company">
+        <h2 id="f-company">{DEVELOPER}</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="legal">© {year} {DEVELOPER}. Developed by <a href={DEVELOPER_URL}>mfarooqch.com</a>. Google Play is a trademark of Google LLC.</p>
+  </div>
+</footer>

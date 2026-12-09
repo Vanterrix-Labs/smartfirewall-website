@@ -1,5 +1,9 @@
 {
+  "framework": "astro",
+  "buildCommand": "astro build",
+  "outputDirectory": "dist",
   "cleanUrls": false,
+  "trailingSlash": true,
   "redirects": [
     {
       "source": "/:path*",

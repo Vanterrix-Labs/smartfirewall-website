@@ -1,0 +1,19 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  ["/#how-it-works", "How it works"],
+  ["/#plans", "Free and Pro"],
+  ["/faq/", "FAQ"],
+  ["/about/", "About"],
+];
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Smart Firewall</a>
+    <nav aria-label="Main">
+      <ul>
+        {links.map(([href, label]) => <li><a href={href} aria-current={path === href ? "page" : undefined}>{label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,36 @@
+---
+import Base from "../../layouts/Base.astro";
+import FaqList from "../../components/FaqList.astro";
+import PlayBadge from "../../components/PlayBadge.astro";
+import { faqGroups } from "../../data/faq";
+import { CONTACT_EMAIL } from "../../data/site";
+
+const faqPage = {
+  "@type": "FAQPage",
+  mainEntity: faqGroups.flatMap((g) => g.items).map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+---
+<Base
+  title="FAQ · Smart Firewall"
+  description="Answers about Smart Firewall for Android: is it a VPN, will blocked apps still get notifications, battery use, Always-on VPN, the Free plan, Pro, PIN lock and sync."
+  schema={[faqPage]}
+  breadcrumbs={[["FAQ", "/faq/"]]}
+>
+  <div class="wrap prose">
+    <h1>Frequently asked questions</h1>
+    <p class="lead">The same answers you'll find in the app. Can't find yours? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <nav aria-label="Topics"><ul>{faqGroups.map((g) => <li><a href={`#${slug(g.title)}`}>{g.title}</a></li>)}</ul></nav>
+    {faqGroups.map((g) => (
+      <section class="faq-group" id={slug(g.title)} aria-labelledby={`${slug(g.title)}-h`} style="padding:24px 0 0;border:0">
+        <h2 id={`${slug(g.title)}-h`}>{g.title}</h2>
+        <FaqList items={g.items} />
+      </section>
+    ))}
+    <div class="cta-row"><PlayBadge /></div>
+  </div>
+</Base>
