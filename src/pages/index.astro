@@ -1,0 +1,140 @@
+---
+import Base from "../layouts/Base.astro";
+import PlayBadge from "../components/PlayBadge.astro";
+import Plans from "../components/Plans.astro";
+import FaqList from "../components/FaqList.astro";
+import { faqGroups } from "../data/faq";
+import { APP_NAME, DEVELOPER, PLAY_LAUNCHED, PLAY_STORE_URL, SITE_URL } from "../data/site";
+
+const all = faqGroups.flatMap((g) => g.items);
+const pick = (q: string) => all.find((f) => f.question === q)!;
+const topFaq = [
+  "Is Smart Firewall a VPN? Does it hide my IP address?",
+  "Will a blocked app still show notifications?",
+  "Does it use much battery?",
+  "What does the Free plan include?",
+].map(pick);
+
+const app = {
+  "@type": "MobileApplication",
+  "@id": `${SITE_URL}/#app`,
+  name: APP_NAME,
+  operatingSystem: "Android",
+  applicationCategory: "UtilitiesApplication",
+  description: "Block internet access for the apps you choose, on Wi-Fi and mobile data. No root, no ads, no sign-up.",
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/images/icon-512.png`,
+  screenshot: `${SITE_URL}/images/screens/protecting.png`,
+  publisher: { "@id": `${SITE_URL}/#org` },
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  ...(PLAY_LAUNCHED ? { installUrl: PLAY_STORE_URL } : {}),
+};
+---
+<Base
+  title="Smart Firewall: App Blocker for Android"
+  description="Block internet access for any app you choose on Android, on Wi-Fi and mobile data. Stop apps using mobile data in the background. No root, no ads, no sign-up."
+  schema={[app]}
+>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Per-app internet blocker for Android</p>
+        <h1>You decide who goes online.</h1>
+        <p class="lead">Block internet access for the apps you choose, on Wi-Fi and mobile data. Every other app works normally. No root, no ads, no sign-up.</p>
+        <div class="cta-row">
+          <PlayBadge />
+          <a class="btn-ghost" href="#how-it-works">See how it works</a>
+        </div>
+      </div>
+      <img class="shot" src="/images/screens/protecting.webp" alt="Smart Firewall with Firewall protection on and three apps blocked" width="320" height="711" fetchpriority="high" />
+    </section>
+
+    <ul class="trust" aria-label="At a glance">
+      <li>No root needed<span>Works on Android 8 and later.</span></li>
+      <li>No account<span>Nothing to sign up for.</span></li>
+      <li>No ads, no trackers<span>We make money from Pro, never from your data.</span></li>
+      <li>No server<span>Blocked traffic is dropped on your phone.</span></li>
+    </ul>
+
+    <section aria-labelledby="uses">
+      <p class="eyebrow">Why people use it</p>
+      <h2 id="uses">Keep an app offline, without uninstalling it.</h2>
+      <ul class="cards">
+        <li class="card"><h3>Save mobile data</h3><p>Stop background apps from eating your data, and keep your connection free for the apps you use.</p></li>
+        <li class="card"><h3>Keep an app offline</h3><p>Use an app without it going online: a game, a keyboard, a gallery or an app you just don't need connected.</p></li>
+        <li class="card"><h3>Stop background loading</h3><p>Stop an app loading content in the background, and let it back online whenever you like.</p></li>
+      </ul>
+    </section>
+
+    <section id="how-it-works" aria-labelledby="how">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how">Three steps, one minute.</h2>
+      <ol class="steps">
+        <li><h3>Pick the apps</h3><p>Search or scroll your apps and tap the ones that shouldn't go online.</p></li>
+        <li><h3>Turn protection on</h3><p>Allow the VPN connection Android asks for once. It stays on your phone.</p></li>
+        <li><h3>That's it</h3><p>Blocked apps can't connect, on Wi-Fi or mobile data. Allow one again with a tap.</p></li>
+      </ol>
+      <ul class="gallery">
+        <li><figure><img src="/images/screens/apps.webp" alt="Choosing apps to block in Smart Firewall" width="320" height="711" loading="lazy" /><figcaption>Choose apps from one list, with system apps on their own tab.</figcaption></figure></li>
+        <li><figure><img src="/images/screens/network-rules.webp" alt="Network rules: block an app on both networks, Wi-Fi only or mobile data only" width="320" height="711" loading="lazy" /><figcaption>Pro Network rules: block an app on Wi-Fi only or mobile data only.</figcaption></figure></li>
+        <li><figure><img src="/images/screens/plans.webp" alt="The Free and Pro comparison in Smart Firewall" width="320" height="450" loading="lazy" /><figcaption>Free is complete on its own. Pro adds a few extras.</figcaption></figure></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="features">
+      <p class="eyebrow">Features</p>
+      <h2 id="features">Does one job, and does it well.</h2>
+      <ul class="cards">
+        <li class="card"><h3>One tap to block</h3><p>Pick an app and keep it offline. Allow it again whenever you like.</p></li>
+        <li class="card"><h3>Wi-Fi and mobile data</h3><p>Blocked apps can't connect on either network. With Pro, choose Wi-Fi only or mobile data only per app.</p></li>
+        <li class="card"><h3>Stays on after a restart</h3><p>If protection was on when your phone shut down, it resumes by itself.</p></li>
+        <li class="card"><h3>PIN lock (Pro)</h3><p>Nobody else can turn protection off or allow a blocked app without your PIN.</p></li>
+        <li class="card"><h3>Sync across phones (Pro)</h3><p>Keep the same Blocklist on all your phones, stored in your own Google Drive.</p></li>
+        <li class="card"><h3>Quick Settings tile (Pro)</h3><p>Turn protection on or off from the notification shade.</p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="vpn" class="split">
+      <div>
+        <p class="eyebrow">Is it a VPN?</p>
+        <h2 id="vpn">It uses Android's VPN feature, but it isn't a VPN service.</h2>
+        <p>Android only lets an app block other apps' traffic through its VPN feature, so Smart Firewall creates a local VPN that exists only on your phone. That's why Android asks your permission and shows a key icon.</p>
+        <p><a href="/privacy/">Read the privacy policy</a> for the details, including what Pro sync stores in your own Google Drive.</p>
+      </div>
+      <div>
+        <h3>What it does</h3>
+        <ul class="checks">
+          <li>Drops traffic from blocked apps on your phone</li>
+          <li>Lets every other app connect directly, outside the VPN</li>
+          <li>Collects no personal data</li>
+        </ul>
+        <h3>What it doesn't do</h3>
+        <ul class="checks no">
+          <li>Send your traffic to any server: there is none</li>
+          <li>Hide your IP address, change your location or encrypt traffic</li>
+          <li>Scan for viruses or block ads inside apps you allow</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="plans" aria-labelledby="plans-h">
+      <p class="eyebrow">Free and Pro</p>
+      <h2 id="plans-h">Free is complete on its own.</h2>
+      <p class="lead">Block up to 3 apps for as long as you like. Pro removes the app limit and adds a few extras.</p>
+      <Plans />
+    </section>
+
+    <section aria-labelledby="faq-h">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-h">Common questions</h2>
+      <FaqList items={topFaq} />
+      <p style="margin-top:20px"><a href="/faq/">See all {all.length} questions</a></p>
+    </section>
+
+    <section class="final" aria-labelledby="final-h">
+      <h2 id="final-h">Choose which apps can use the internet.</h2>
+      <p class="lead">It all happens on your phone: no server, no account, no ads. Made by {DEVELOPER}.</p>
+      <div class="cta-row"><PlayBadge /></div>
+    </section>
+  </div>
+</Base>

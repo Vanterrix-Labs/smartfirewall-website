@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import PlayBadge from "../../components/PlayBadge.astro";
+import { CREDITS, principles, story, TAGLINE } from "../../data/about";
+import { CONTACT_EMAIL, COUNTRY, DEVELOPER, DEVELOPER_URL, SITE_URL } from "../../data/site";
+const page = { "@type": "AboutPage", url: `${SITE_URL}/about/`, about: { "@id": `${SITE_URL}/#org` } };
+---
+<Base
+  title="About · Smart Firewall"
+  description="Smart Firewall is made by Vanterrix Labs to block internet access for the apps you choose, entirely on your phone: no server, no account, no ads."
+  schema={[page]}
+  breadcrumbs={[["About", "/about/"]]}
+>
+  <div class="wrap prose">
+    <h1>About Smart Firewall</h1>
+    <p class="lead">{TAGLINE}</p>
+    {story.map((s) => <p>{s}</p>)}
+    <h2>What we stand by</h2>
+    <ul class="cards" style="margin-top:16px">
+      {principles.map(([name, text]) => <li class="card"><h3>{name}</h3><p>{text}</p></li>)}
+    </ul>
+    <h2>Who we are</h2>
+    <p>{DEVELOPER}, {COUNTRY}. Developed by <a href={DEVELOPER_URL}>mfarooqch.com</a>.</p>
+    <p>Questions, bugs or ideas: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Credits</h2>
+    <p>{CREDITS}</p>
+    <div class="cta-row"><PlayBadge /></div>
+  </div>
+</Base>

@@ -1,0 +1,36 @@
+---
+import Guide from "../../components/Guide.astro";
+---
+<Guide
+  title="How to stop an app using mobile data on Android"
+  heading="How to stop an app using mobile data on Android"
+  description="Stop an Android app using mobile data: Android's built-in Data Saver and background data settings, and how to block an app's mobile data completely."
+  path="/stop-app-using-mobile-data/"
+  updated="2026-12-09"
+>
+  <p class="lead">Some apps keep downloading in the background and eat into your data plan. Android has two built-in settings that help, and an app like Smart Firewall can block an app's mobile data completely.</p>
+
+  <h2>1. Turn off background data for one app</h2>
+  <p>Menu names vary by phone maker and Android version, so look for the closest match.</p>
+  <ol>
+    <li>Open <strong>Settings</strong> &gt; <strong>Apps</strong> and choose the app.</li>
+    <li>Tap <strong>Mobile data &amp; Wi-Fi</strong> (on some phones, <strong>Mobile data</strong> or <strong>Data usage</strong>).</li>
+    <li>Turn off <strong>Background data</strong>.</li>
+  </ol>
+  <p>The app can't use mobile data in the background, but it still can while it's open on screen.</p>
+
+  <h2>2. Turn on Data Saver</h2>
+  <p>In <strong>Settings</strong> &gt; <strong>Network &amp; internet</strong> &gt; <strong>Data Saver</strong> (Samsung: <strong>Connections</strong> &gt; <strong>Data usage</strong> &gt; <strong>Data saver</strong>), Android limits background mobile data for every app except the ones you allow. It's a good all-round setting, but it can delay messages from apps you didn't exempt.</p>
+
+  <h2>3. Block the app's mobile data completely</h2>
+  <p>To stop an app using mobile data at all, even while it's open, block it with Smart Firewall:</p>
+  <ol>
+    <li>Install Smart Firewall and tap the app you want to block.</li>
+    <li>Turn protection on and allow the VPN connection Android asks for once.</li>
+  </ol>
+  <p>On the Free plan, a blocked app is cut off on both mobile data and Wi-Fi. With Pro <a href="/faq/">Network rules</a>, choose <strong>Mobile data only</strong> to block it on mobile data while it keeps working on Wi-Fi.</p>
+  <p>Smart Firewall does this on your phone with Android's local VPN feature: there's no server, and the app itself never needs the internet.</p>
+
+  <h2>Which apps use the most data?</h2>
+  <p>Open <strong>Settings</strong> &gt; <strong>Network &amp; internet</strong> &gt; <strong>SIMs</strong> &gt; <strong>App data usage</strong> (Samsung: <strong>Connections</strong> &gt; <strong>Data usage</strong> &gt; <strong>Mobile data usage</strong>) to see which apps used the most mobile data this month. Those are the ones worth blocking or limiting first.</p>
+</Guide>

@@ -1,0 +1,29 @@
+---
+// Shared frame for the how-to guides: Article structured data, breadcrumbs and a closing call to action.
+import Base from "../layouts/Base.astro";
+import PlayBadge from "./PlayBadge.astro";
+import { SITE_URL } from "../data/site";
+interface Props { title: string; heading: string; description: string; path: string; updated: string }
+const { title, heading, description, path, updated } = Astro.props;
+const article = {
+  "@type": "Article",
+  headline: heading,
+  description,
+  url: `${SITE_URL}${path}`,
+  dateModified: updated,
+  author: { "@id": `${SITE_URL}/#org` },
+  publisher: { "@id": `${SITE_URL}/#org` },
+  image: `${SITE_URL}/images/og.png`,
+};
+---
+<Base title={title} description={description} schema={[article]} breadcrumbs={[[heading, path]]}>
+  <article class="wrap prose">
+    <h1>{heading}</h1>
+    <p class="muted">Updated <time datetime={updated}>{new Date(updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time></p>
+    <slot />
+    <div class="note" style="margin-top:40px">
+      <p><strong>Smart Firewall</strong> blocks internet access for the apps you choose, on Wi-Fi and mobile data. Free for up to 3 apps, with no root, no ads and no sign-up.</p>
+      <div class="cta-row" style="margin-top:0"><PlayBadge /></div>
+    </div>
+  </article>
+</Base>

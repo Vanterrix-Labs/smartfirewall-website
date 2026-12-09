@@ -1,0 +1,46 @@
+---
+import Guide from "../../components/Guide.astro";
+---
+<Guide
+  title="How to block an app's internet on Samsung (Wi-Fi and mobile data)"
+  heading="How to block an app's internet access on a Samsung phone"
+  description="Samsung's settings can limit an app to Wi-Fi only or mobile data only, but can't block both. Here's what One UI can do, and how to block an app on both networks."
+  path="/block-app-internet-samsung/"
+  updated="2026-12-09"
+>
+  <p class="lead">One UI lets you choose which network an app may use, but it has no switch to cut an app off the internet completely. Here's what the built-in settings do, and how to block an app on both Wi-Fi and mobile data.</p>
+
+  <h2>What Samsung's own settings can do</h2>
+  <p>Menu names differ a little between One UI versions and carriers, so look for the closest match on your phone.</p>
+  <h3>Allowed networks for apps</h3>
+  <ol>
+    <li>Open <strong>Settings</strong> &gt; <strong>Connections</strong> &gt; <strong>Data usage</strong>.</li>
+    <li>Tap <strong>Allowed networks for apps</strong>.</li>
+    <li>Choose an app and pick <strong>Wi-Fi only</strong> or <strong>Mobile data only</strong>.</li>
+  </ol>
+  <p>This stops the app on one network, but it can still connect on the other. There is no "neither" option.</p>
+  <h3>Background mobile data</h3>
+  <ol>
+    <li>Open <strong>Settings</strong> &gt; <strong>Apps</strong> and choose the app.</li>
+    <li>Tap <strong>Mobile data</strong> and turn off <strong>Allow background data usage</strong>.</li>
+  </ol>
+  <p>The app can still use mobile data while you have it open, and Wi-Fi at any time.</p>
+  <h3>Data saver</h3>
+  <p><strong>Settings</strong> &gt; <strong>Connections</strong> &gt; <strong>Data usage</strong> &gt; <strong>Data saver</strong> limits background mobile data for every app except the ones you allow. It doesn't touch Wi-Fi.</p>
+
+  <h2>Block an app on both Wi-Fi and mobile data</h2>
+  <p>To take an app fully offline you need an app that can block its traffic. Smart Firewall does this without root, using Android's local VPN feature, so the traffic is dropped on your phone and never sent anywhere.</p>
+  <ol>
+    <li>Install Smart Firewall and open it.</li>
+    <li>Tap the apps that shouldn't go online.</li>
+    <li>Turn protection on and allow the VPN connection Android asks for once.</li>
+  </ol>
+  <p>Blocked apps now can't connect on Wi-Fi or mobile data, and every other app works normally. With Pro, you can also block an app on Wi-Fi only or mobile data only, the same choice One UI offers, from one place.</p>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li>Android allows one VPN at a time. Turning on another VPN app turns Smart Firewall's protection off.</li>
+    <li>Some apps still show short notifications while blocked, because they arrive through Google Play services. <a href="/faq/">More in the FAQ</a>.</li>
+    <li>If protection turns itself off, set Smart Firewall's battery usage to <strong>Unrestricted</strong> in <strong>Settings</strong> &gt; <strong>Apps</strong> &gt; <strong>Smart Firewall</strong> &gt; <strong>Battery</strong>.</li>
+  </ul>
+</Guide>

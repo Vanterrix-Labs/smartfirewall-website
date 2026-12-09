@@ -1,0 +1,24 @@
+---
+import { comingSoonToPro, PRICING_NOTE, proFeatures } from "../data/plans";
+const cell = (v: string | boolean) => (typeof v === "string" ? v : v ? "✓" : "—");
+const label = (v: string | boolean) => (typeof v === "string" ? undefined : v ? "Included" : "Not included");
+---
+<table>
+  <caption class="muted" style="text-align:left;padding-bottom:8px">What each plan includes</caption>
+  <thead><tr><td></td><th scope="col">Free</th><th scope="col" class="pro">Pro</th></tr></thead>
+  <tbody>
+    {proFeatures.map((f) => (
+      <tr>
+        <th scope="row">{f.row}</th>
+        <td aria-label={label(f.free)}>{cell(f.free)}</td>
+        <td class="pro" aria-label={label(f.pro)}>{cell(f.pro)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+<h3>Coming soon to Pro</h3>
+<p class="muted">Not in the app yet, and not part of what you pay for today.</p>
+<ul class="soon-list">
+  {comingSoonToPro.map((f) => <li><b>{f.name}</b>{f.text}</li>)}
+</ul>
+<p>{PRICING_NOTE}</p>

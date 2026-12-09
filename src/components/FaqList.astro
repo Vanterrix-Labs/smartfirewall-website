@@ -1,0 +1,10 @@
+---
+interface Props { items: { question: string; answer: string }[]; open?: boolean }
+const { items } = Astro.props;
+---
+{items.map((f) => (
+  <details>
+    <summary><h3 style="display:inline;font-size:inherit;font-weight:inherit;margin:0">{f.question}</h3></summary>
+    <p>{f.answer}</p>
+  </details>
+))}
