@@ -40,6 +40,10 @@ export const faqGroups: { title: string; items: { question: string; answer: stri
         "answer": "Sometimes. Many apps receive notifications through Google Play services, which Smart Firewall does not block, so short notifications can still arrive. Opening the app to load anything new will not work."
       },
       {
+        "question": "Can I let an app online only while I use my phone?",
+        "answer": "Yes. Tap the chip next to a selected app and turn on Allow while the screen is on. The app is blocked only while the screen is off, so it can't use data in the background. Its messages may arrive late. This works on the Free plan."
+      },
+      {
         "question": "Why can't I block some apps?",
         "answer": "Core Android components and apps that share a network identity with them can't be blocked separately. They are marked Unavailable."
       },
@@ -67,6 +71,10 @@ export const faqGroups: { title: string; items: { question: string; answer: stri
       {
         "question": "Can I use Always-on VPN?",
         "answer": "Yes. Choose Smart Firewall in Settings > Network & internet > VPN and turn on Always-on VPN. Leave \"Block connections without VPN\" off: with it on, Android blocks every app you did not select."
+      },
+      {
+        "question": "Can Smart Firewall tell me when I install a new app?",
+        "answer": "Yes. While protection is on, it can notify you when a new app can go online, so you can block it in one tap. In Settings > New apps you can also make new apps start blocked."
       }
     ]
   },
@@ -79,7 +87,7 @@ export const faqGroups: { title: string; items: { question: string; answer: stri
       },
       {
         "question": "What does Pro add?",
-        "answer": "Pro gives you no app limit, a PIN lock, sync of your Blocklist across your phones, Network rules to block an app only on Wi-Fi or only on mobile data and a Quick Settings tile to turn protection on or off. You can pay monthly, yearly or once for lifetime access."
+        "answer": "Pro gives you no app limit, a PIN lock, sync of your Blocklist across your phones, Network rules to block an app only on Wi-Fi, only on mobile data or only while roaming and a Quick Settings tile to turn protection on or off. You can pay monthly, yearly or once for lifetime access."
       },
       {
         "question": "What does Paused mean next to an app?",
@@ -88,6 +96,10 @@ export const faqGroups: { title: string; items: { question: string; answer: stri
       {
         "question": "Can I block an app only on Wi-Fi or only on mobile data?",
         "answer": "Yes, with Pro Network rules. Tap the chip next to a selected app and choose Both networks, Wi-Fi only or Mobile data only. Mobile data means a cellular network; every other network counts as Wi-Fi. When nothing needs blocking on the current network, protection stays on and blocks again when you switch. On the Free plan every app is blocked on both."
+      },
+      {
+        "question": "Can I block an app only while roaming?",
+        "answer": "Yes, with Pro Network rules. Choose Only while roaming and the app is blocked on mobile data abroad, but works at home and on Wi-Fi. Mobile data only already includes roaming."
       },
       {
         "question": "How does the PIN lock work?",
