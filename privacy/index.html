@@ -56,11 +56,13 @@
   <p>To work, the app keeps a small amount of information in its private storage on your phone:</p>
   <ul>
     <li>The list of apps installed on your phone, read when you open Smart Firewall so you can choose which apps to block. It is never saved or sent anywhere.</li>
-    <li>Your Blocklist: the apps you chose to block, the order you chose them in, and each app's Network rule and Screen rule.</li>
+    <li>Your Blocklist: the apps you chose to block, the order you chose them in, and each app's Network rule, App schedule and Screen rule.</li>
     <li>Your New apps settings: whether to tell you about newly installed apps, and whether they start Online or Blocked.</li>
     <li>Whether Firewall protection is on, when it started and how long the last run lasted, so the timer works and protection can resume after a restart.</li>
     <li>Whether you have Pro, cached so the app works offline.</li>
     <li>When your free Pro trial started, so the app knows when it ends.</li>
+    <li>Your Protection schedule: whether it is on, its days and times, and when it next turns protection on or off.</li>
+    <li>Your Blocked connection log, if you turn it on: which blocked app tried to connect, in which minute and how many times. Entries are kept for up to 7 days, or until you clear them. The log is never synced and is left out of Android backups.</li>
     <li>Your PIN, if you set one, as a salted hash. The PIN itself is never saved.</li>
   </ul>
   <p>None of this is sent to us or to anyone else. We have no server, so we could not receive it even if we wanted to. The one exception is Pro sync, which you turn on yourself: see Sync across your phones.</p>
@@ -70,11 +72,11 @@
   <p>The PIN stops changes inside Smart Firewall. It can't stop someone from uninstalling the app or switching off the VPN in Android settings.</p>
 
   <h2>Sync across your phones</h2>
-  <p>Sync is a Pro feature, and it is off until you turn it on. When it is on, Smart Firewall asks for access to its own hidden app folder in your Google Drive, and nothing else in your Drive. It keeps one small settings file there: your Blocklist, its order, each app's Network rule and Screen rule, and when it last changed.</p>
+  <p>Sync is a Pro feature, and it is off until you turn it on. When it is on, Smart Firewall asks for access to its own hidden app folder in your Google Drive, and nothing else in your Drive. It keeps one small settings file there: your Blocklist, its order, each app's Network rule, App schedule and Screen rule, and when it last changed.</p>
   <ul>
     <li>The file is stored in your own Google account. We have no server and cannot see or read it.</li>
     <li>Google handles the file under Google's own privacy policy.</li>
-    <li>Your PIN, your plan and whether protection is on are never synced.</li>
+    <li>Your PIN, your plan, your Protection schedule, your Blocked connection log and whether protection is on are never synced.</li>
     <li>To stop syncing, turn sync off in Pro settings. This keeps the list on your phone and sends nothing more.</li>
     <li>To delete the synced file, remove Smart Firewall's access in your Google Account settings, or delete its hidden app data in Google Drive settings, under Manage apps.</li>
   </ul>
@@ -85,7 +87,8 @@
     <li>Only traffic from apps on your Blocklist is sent into the VPN. It is dropped on your phone and goes nowhere.</li>
     <li>Apps you have not selected connect to the internet directly, outside the VPN.</li>
     <li>There is no VPN server. Your traffic never passes through us or any third party.</li>
-    <li>The app does not read, record, modify or redirect the contents of your traffic, and keeps no log of websites, connections or DNS requests.</li>
+    <li>The app does not read, record, modify or redirect the contents of your traffic, and keeps no log of websites, addresses or DNS requests.</li>
+    <li>Only while you have the Blocked connection log turned on, the app reads the header of each packet a blocked app sends (its addresses, ports and protocol) to find out which app sent it, then drops it. The addresses and ports are never saved, shown or sent anywhere. With the log off, blocked traffic is not read at all.</li>
     <li>The VPN is not used for advertising, tracking, changing your location or getting around any restriction.</li>
   </ul>
   <p>You can turn the VPN off at any time from the app, from Android's VPN settings, or by uninstalling the app.</p>
