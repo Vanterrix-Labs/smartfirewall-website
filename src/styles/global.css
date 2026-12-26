@@ -37,6 +37,11 @@ strong, b { color: var(--text); font-weight: 500; }
 .site-header nav ul { display: flex; gap: 4px 20px; margin: 0; padding: 0; list-style: none; flex-wrap: wrap; }
 .site-header nav a { color: var(--text-2); text-decoration: none; font-size: 15px; padding: 10px 0; display: inline-block; }
 .site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--text); }
+@media (max-width: 719px) {
+  .site-header .wrap { row-gap: 0; padding-block: 8px 0; }
+  .site-header .brand { min-height: 44px; }
+}
+@media (max-width: 359px) { .site-header nav ul { column-gap: 12px; } .site-header nav a { font-size: 14px; } }
 
 main { display: block; }
 section { padding: 72px 0; border-top: 1px solid var(--outline); }
@@ -60,10 +65,10 @@ section:first-child { border-top: 0; }
 .trust li { padding: 14px 16px; border: 1px solid var(--outline); border-radius: var(--radius); color: var(--text); font-size: 15px; background: var(--surface-2); }
 .trust li span { display: block; color: var(--text-2); font-size: 14px; }
 
-.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 32px 0 0; padding: 0; list-style: none; }
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); margin: 32px 0 0; padding: 0; list-style: none; }
 .card { padding: 22px 22px 8px; border: 1px solid var(--outline); background: var(--surface); border-radius: var(--radius); }
 
-.steps { counter-reset: step; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 32px 0 0; padding: 0; list-style: none; }
+.steps { counter-reset: step; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); margin: 32px 0 0; padding: 0; list-style: none; }
 .steps li { counter-increment: step; padding: 22px; border: 1px solid var(--outline); border-radius: var(--radius); }
 .steps li::before { content: counter(step); display: grid; place-content: center; width: 34px; height: 34px; margin-bottom: 14px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
 
@@ -71,6 +76,14 @@ section:first-child { border-top: 0; }
 .gallery figure { margin: 0; }
 .gallery img { border-radius: 22px; border: 1px solid var(--outline); }
 .gallery figcaption { margin-top: 10px; font-size: 14px; }
+/* On phones the screenshots swipe sideways, to the screen's edge, instead of stacking three tall images. */
+@media (max-width: 719px) {
+  .gallery {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(72%, 280px); gap: 16px;
+    margin-inline: -24px; padding: 0 24px 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px;
+  }
+  .gallery li { scroll-snap-align: start; }
+}
 
 .split { display: grid; gap: 32px; }
 @media (min-width: 880px) { .split { grid-template-columns: 1fr 1fr; } }
@@ -101,9 +114,11 @@ details p { padding-right: 32px; }
 .final .lead { margin: 0 auto 8px; }
 .final .cta-row { justify-content: center; }
 
-.prose { max-width: 720px; padding: 48px 0 72px; }
+/* 720px of text plus .wrap's 24px side padding. */
+.prose { max-width: 768px; padding-block: 48px 72px; }
 .prose h2 { font-size: 26px; margin-top: 40px; }
 .prose ol, .prose ul { padding-left: 22px; }
+.prose .cards { padding-left: 0; }
 .prose li { margin-bottom: 8px; }
 .prose .note { padding: 16px 18px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 var(--radius) var(--radius) 0; }
 .crumbs ol { display: flex; gap: 8px; margin: 32px 0 0; padding: 0; list-style: none; font-size: 14px; flex-wrap: wrap; }
@@ -115,6 +130,7 @@ details p { padding-right: 32px; }
 .site-footer h2 { font-size: 15px; font-weight: 500; margin: 0 0 10px; letter-spacing: 0; }
 .site-footer ul { margin: 0; padding: 0; list-style: none; }
 .site-footer li { margin-bottom: 6px; }
-.site-footer a { color: var(--text-2); text-decoration: none; padding: 4px 0; display: inline-block; }
-.site-footer a:hover { color: var(--text); }
+.site-footer a:not(.brand) { color: var(--text-2); text-decoration: none; padding: 4px 0; display: inline-block; }
+.site-footer a:not(.brand):hover { color: var(--text); }
+@media (max-width: 719px) { .site-footer li { margin-bottom: 0; } .site-footer li a:not(.brand) { padding: 10px 0; } .site-footer .brand { min-height: 44px; } }
 .site-footer .legal { margin-top: 32px; font-size: 13px; }
