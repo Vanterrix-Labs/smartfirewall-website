@@ -10,10 +10,11 @@ A static site built with [Astro](https://astro.build): plain HTML with no script
 npm ci
 npm run dev        # local server with live reload
 npm run check      # build, then check the built site (scripts/check-site.mjs)
+npm run layout     # measure every built page at phone widths; run `npm run check` first (needs Chrome, like Lighthouse)
 npm run lighthouse # Lighthouse on every page (needs Chrome; set CHROME_PATH if it isn't found)
 ```
 
-Every pull request runs `npm run check` and Lighthouse in GitHub Actions (`.github/workflows/ci.yml`). The check fails on any script other than JSON-LD, any third-party request, a missing or duplicate title or description, broken structured data or links, a page missing from the sitemap, or a privacy page that differs from `privacy/index.html`. Lighthouse fails below 100 for SEO, 95 for accessibility and best practices, and 90 for performance.
+Every pull request runs `npm run check`, `npm run layout` and Lighthouse in GitHub Actions (`.github/workflows/ci.yml`). The check fails on any script other than JSON-LD, any third-party request, a missing or duplicate title or description, broken structured data or links, a page missing from the sitemap, or a privacy page that differs from `privacy/index.html`. The layout check (`scripts/check-layout.mjs`) opens every page at 280, 320, 360, 412 and 768px and fails if the page scrolls sideways, the main heading or a paragraph is less than 24px from the side of the screen, the logo, a menu link or a footer list link is less than 44px tall on phones, or the menu takes more than one line at 320px. Lighthouse fails below 100 for SEO, 95 for accessibility and best practices, and 90 for performance.
 
 ## Content
 
@@ -26,7 +27,7 @@ See [the decision record](docs/adr/0001-policy-and-faq-come-from-the-app.md) for
 
 ## Contributing
 
-Never commit or push to `main`: work on a branch and open a pull request. See [the git workflow](docs/git-workflow.md), and run `git config core.hooksPath .githooks` once per clone.
+Never commit or push to `main`: work on a branch and open a pull request. See [the git workflow](docs/git-workflow.md), and run `git config core.hooksPath .githooks` once per clone. Before you push, run `npm run check` and then `npm run layout`. The layout check needs Chrome; if it isn't found, set `CHROME_PATH` to its full path.
 
 ## Deploying
 
