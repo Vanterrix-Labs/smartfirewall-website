@@ -21,6 +21,8 @@ jobs:
       - run: npm ci
       - name: Build and check the built site
         run: npm run check
+      - name: Check the layout at phone widths
+        run: npm run layout
       - name: Lighthouse
         run: npm run lighthouse
       - name: Keep Lighthouse reports
