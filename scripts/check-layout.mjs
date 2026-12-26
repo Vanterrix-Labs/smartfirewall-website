@@ -7,7 +7,7 @@ import { extname, join } from "node:path";
 import puppeteer from "puppeteer-core";
 
 const DIST = "dist";
-const WIDTHS = [280, 320, 360, 412, 768];
+const WIDTHS = [280, 320, 360, 412, 768]; // Keep 320 (the menu rule) and one from 720 up, where the phone styles stop.
 const TABS = 4; // Pages open at the same time.
 const problems = [];
 
@@ -36,7 +36,7 @@ async function measure(width, isPolicy) {
   const content = document.documentElement.scrollWidth;
   if (content > width) found.push(`scrolls sideways: the content is ${content}px wide`);
 
-  // 2. The main heading and every paragraph keep 24px clear on both sides.
+  // 2. Headings, paragraphs, list items and FAQ questions keep 24px clear on both sides, give or take rounding.
   // Measures the lines of text themselves, not their boxes, which may have padding or be wider than the text.
   const linesOf = (el) => {
     const lines = [];
@@ -57,22 +57,22 @@ async function measure(width, isPolicy) {
   const gapOf = (el) => Math.min(...linesOf(el).flatMap((r) => [r.left, width - r.right])); // Infinity for hidden text
   const h1 = main?.querySelector("h1");
   if (!h1 || !linesOf(h1).length) found.push("has no visible <h1> in <main>");
-  const tooClose = [...(main?.querySelectorAll("h1, p") ?? [])]
+  const tooClose = [...(main?.querySelectorAll("h1, h2, h3, p, li, summary") ?? [])]
     .filter((el) => !inSwipingRow(el))
     .map((el) => ({ el, gap: gapOf(el) }))
-    .filter(({ gap }) => gap < 24)
+    .filter(({ gap }) => gap < 23.5)
     .sort((a, b) => a.gap - b.gap);
   if (tooClose.length) {
     const [{ el, gap }] = tooClose;
     const text = el.textContent.trim().replace(/\s+/g, " ").slice(0, 40);
-    found.push(`${tooClose.length} heading(s) or paragraph(s) less than 24px from the side of the screen; the closest is ${px(gap)}: <${el.localName}> "${text}"`);
+    found.push(`${tooClose.length} piece(s) of text less than 24px from the side of the screen; the closest is ${px(gap)}: <${el.localName}> "${text}"`);
   }
 
   if (isPolicy) return found; // It has its own layout, with no site header or footer.
 
-  // 3. The logo, menu links and footer list links are tall enough for a thumb on phones. Links in sentences don't count.
+  // 3. The logos, menu links and footer list links are tall enough for a thumb on phones. Links in sentences don't count.
   const menu = [...document.querySelectorAll("body > header nav a")];
-  const targets = { "header logo": document.querySelectorAll('body > header a[href="/"]'), "menu links": menu, "footer list links": document.querySelectorAll("body > footer li a") };
+  const targets = { "header logo": document.querySelectorAll('body > header a[href="/"]'), "footer logo": document.querySelectorAll('body > footer a[href="/"]'), "menu links": menu, "footer list links": document.querySelectorAll("body > footer li a") };
   for (const [name, links] of Object.entries(targets)) {
     if (!links.length) found.push(`has no ${name}`);
     const short = [...links].map((a) => [a.textContent.trim(), a.getBoundingClientRect().height]).filter(([, height]) => height < 44);
