@@ -41,7 +41,7 @@ strong, b { color: var(--text); font-weight: 500; }
   .site-header .wrap { row-gap: 0; padding-block: 8px 0; }
   .site-header .brand { min-height: 44px; }
 }
-@media (max-width: 359px) { .site-header nav ul { column-gap: 12px; } .site-header nav a { font-size: 14px; } }
+@media (max-width: 359px) { .site-header nav ul { column-gap: 12px; } .site-header nav a { font-size: 14px; padding-block: 11px; } }
 
 main { display: block; }
 section { padding: 72px 0; border-top: 1px solid var(--outline); }

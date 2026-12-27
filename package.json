@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro build && node scripts/check-site.mjs",
+    "layout": "node scripts/check-layout.mjs",
     "lighthouse": "lhci autorun"
   },
   "dependencies": {
@@ -17,6 +18,7 @@
     "astro": "7.4.14"
   },
   "devDependencies": {
-    "@lhci/cli": "0.16.1"
+    "@lhci/cli": "0.16.1",
+    "puppeteer-core": "25.19.0"
   }
 }
