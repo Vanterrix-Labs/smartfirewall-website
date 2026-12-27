@@ -12,13 +12,15 @@ pkg = app / "app/src/main/java/com/vanterrixlabs/smartfirewall"
 src = (pkg / "InfoContent.kt").read_text()
 entitlement = (pkg / "Entitlement.kt").read_text()
 
-limit = re.search(r"FREE_APP_LIMIT = (\d+)", entitlement).group(1)
+constants = {name: re.search(rf"{name} = (\d+)", entitlement).group(1) for name in ("FREE_APP_LIMIT", "PRO_TRIAL_DAYS")}
 phrases = re.findall(r'^\s*[A-Z_]+\("[^"]*", "([^"]*)"\)', entitlement, re.M)
 pro_sentence = phrases[0] if len(phrases) < 2 else ", ".join(phrases[:-1]) + " and " + phrases[-1]
 
 def kotlin_string(s):
     text = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', s)).replace('\\"', '"')
-    return text.replace("$FREE_APP_LIMIT", limit).replace("${proFeaturesSentence()}", pro_sentence)
+    for name, value in constants.items():
+        text = text.replace(f"${name}", value)
+    return text.replace("${proFeaturesSentence()}", pro_sentence)
 
 body = src[src.index("internal val faqGroups"):src.index("internal object AboutContent")]
 groups = []

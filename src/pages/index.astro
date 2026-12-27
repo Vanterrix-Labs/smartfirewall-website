@@ -4,6 +4,7 @@ import PlayBadge from "../components/PlayBadge.astro";
 import Plans from "../components/Plans.astro";
 import FaqList from "../components/FaqList.astro";
 import { faqGroups } from "../data/faq";
+import { TRIAL_NOTE } from "../data/plans";
 import { APP_NAME, DEVELOPER, PLAY_LAUNCHED, PLAY_STORE_URL, SITE_URL } from "../data/site";
 
 const all = faqGroups.flatMap((g) => g.items);
@@ -13,6 +14,7 @@ const topFaq = [
   "Will a blocked app still show notifications?",
   "Does it use much battery?",
   "What does the Free plan include?",
+  "Is there a free trial?",
 ].map(pick);
 
 const app = {
@@ -45,6 +47,7 @@ const app = {
           <PlayBadge />
           <a class="btn-ghost" href="#how-it-works">See how it works</a>
         </div>
+        <p class="muted" style="margin:16px 0 0">{TRIAL_NOTE}</p>
       </div>
       <img class="shot" src="/images/screens/protecting.webp" alt="Smart Firewall with Firewall protection on and three apps blocked" width="320" height="711" fetchpriority="high" />
     </section>
@@ -122,7 +125,7 @@ const app = {
     <section id="plans" aria-labelledby="plans-h">
       <p class="eyebrow">Free and Pro</p>
       <h2 id="plans-h">Free is complete on its own.</h2>
-      <p class="lead">Block up to 3 apps for as long as you like. Pro removes the app limit and adds a few extras.</p>
+      <p class="lead">Block up to 3 apps for as long as you like. Pro removes the app limit and adds a few extras. {TRIAL_NOTE}</p>
       <Plans />
     </section>
 

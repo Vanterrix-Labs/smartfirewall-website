@@ -90,6 +90,10 @@ export const faqGroups: { title: string; items: { question: string; answer: stri
         "answer": "Pro gives you no app limit, a PIN lock, sync of your Blocklist across your phones, Network rules to block an app only on Wi-Fi, only on mobile data or only while roaming and a Quick Settings tile to turn protection on or off. You can pay monthly, yearly or once for lifetime access."
       },
       {
+        "question": "Is there a free trial?",
+        "answer": "Yes. Everyone gets every Pro feature free for 7 days from the first time they open the app. No payment details are needed and nothing is charged. After that you move to the Free plan unless you buy Pro. Your Blocklist is kept."
+      },
+      {
         "question": "What does Paused mean next to an app?",
         "answer": "On the Free plan, apps beyond the first 3 you selected are saved but not blocked. They read Paused until you upgrade to Pro or remove other apps."
       },
