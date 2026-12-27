@@ -1,6 +1,8 @@
-// Free and Pro, copied from the app's Entitlement.kt (ProFeature, Plan.features, comingSoonToPro).
+// Free, Pro and the Pro trial, copied from the app's Entitlement.kt (PRO_TRIAL_DAYS, ProFeature, Plan.features, comingSoonToPro).
 // That file is the one source: change it there first, then here.
 export const FREE_APP_LIMIT = 3;
+export const PRO_TRIAL_DAYS = 7;
+export const TRIAL_NOTE = `Every Pro feature is free for your first ${PRO_TRIAL_DAYS} days. No payment details needed.`;
 
 export const proFeatures = [
   { row: "Apps you can block", free: String(FREE_APP_LIMIT), pro: "No limit" },
