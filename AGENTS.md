@@ -8,6 +8,10 @@ Never commit or push to `main`. Do every change on its own branch from `main` an
 - The FAQ is generated from the app (`scripts/faq-from-app.py`); never edit `src/data/faq.ts` by hand. See `docs/adr/0001-policy-and-faq-come-from-the-app.md`.
 - `privacy/index.html` must stay at `/privacy/` and match the in-app policy word for word: the app repository's `InfoContentTest` checks it against `main`. Change the policy in the app first, then here. See the [README](README.md).
 
+## Design
+
+[The site prototype](docs/design/site-prototype.html) is the source of truth for how the site looks. Make every visual or layout change there first, get the owner's approval, and only then build it in Astro. Read [the design rules](docs/design/README.md) before changing either.
+
 ## Agent skills
 
 ### Issue tracker
